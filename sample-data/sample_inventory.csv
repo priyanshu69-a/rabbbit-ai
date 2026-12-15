@@ -1,0 +1,17 @@
+id,sku,name,category,price,stock,reorder_level
+1,NK-PEG-01,Nike Pegasus 41,Running Shoes,140,42,12
+2,NK-AF1-01,Nike Air Force 1 '07,Sneakers,115,28,10
+3,NK-INV-01,Nike Invincible 3,Running Shoes,180,8,12
+4,NK-TECH-01,Nike Tech Fleece Hoodie,Apparel,130,16,8
+5,NK-DUNK-01,Nike Dunk Low,Sneakers,120,0,10
+6,NK-STR-01,Nike Sportswear Club Tee,Apparel,35,65,20
+7,NK-VOM-01,Nike Vomero 17,Running Shoes,160,14,10
+8,NK-LEG-01,Nike One Leggings,Apparel,55,7,12
+9,NK-MET-01,Nike Metcon 9,Training Shoes,150,22,8
+10,NK-REV-01,Nike Revolution 7,Running Shoes,75,31,12
+11,NK-BRA-01,Nike Swoosh Medium-Support Bra,Apparel,40,9,10
+12,NK-PEG-02,Nike Pegasus Trail 5,Trail Running,150,18,8
+13,NK-BAG-01,Nike Brasilia Training Backpack,Accessories,50,26,10
+14,NK-SLD-01,Nike Victori One Slides,Footwear,35,6,12
+15,NK-JKT-01,Nike Windrunner Jacket,Apparel,115,13,7
+16,NK-TRN-01,Nike Dri-FIT Training Shorts,Apparel,45,38,15

@@ -1,0 +1,9 @@
+{
+  "name": "agentic-inventory-mcp",
+  "version": "1.0.0",
+  "description": "MCP JSON-RPC tools for inventory lookup and stock updates",
+  "transport": {
+    "type": "http",
+    "url": "http://localhost:4000/mcp"
+  }
+}

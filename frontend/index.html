@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stride Supply | Inventory Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section id="login-view" class="login-card">
+      <p class="eyebrow">STRIDE SUPPLY / OPERATIONS</p>
+      <h1>Inventory, in control.</h1>
+      <p class="muted">Sign in to manage your product catalog.</p>
+      <form id="login-form">
+        <label>Role
+          <select id="login-role">
+            <option value="admin">Admin</option>
+            <option value="manager">Inventory Manager</option>
+            <option value="analyst">Analyst</option>
+          </select>
+        </label>
+        <label>Username<input id="username" autocomplete="username" required value="admin"></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required value="admin123"></label>
+        <button class="primary" type="submit">Sign in <span>→</span></button>
+      </form>
+      <p id="login-error" class="error" aria-live="polite"></p>
+      <p class="hint">Demo: admin/admin123 · manager/manager123 · analyst/analyst123</p>
+    </section>
+
+    <section id="app-view" hidden>
+      <header class="topbar">
+        <a class="brand" href="#">stride<span>.</span></a>
+        <div class="topbar-right"><span id="role-badge" class="badge"></span><span id="user-name"></span><button id="logout" class="link-button">Sign out</button></div>
+      </header>
+      <section class="intro">
+        <div><p class="eyebrow">STORE OPERATIONS / INVENTORY</p><h1>Good morning. <span>Here's your stock.</span></h1></div>
+        <div class="date-label">LIVE CATALOG <i></i></div>
+      </section>
+      <section class="metrics">
+        <article class="metric"><p>PRODUCTS</p><strong id="metric-products">—</strong><span>Active catalog items</span></article>
+        <article class="metric"><p>UNITS IN STOCK</p><strong id="metric-units">—</strong><span>Across all categories</span></article>
+        <article class="metric"><p>INVENTORY VALUE</p><strong id="metric-value">—</strong><span>Retail value on hand</span></article>
+        <article class="metric alert-metric"><p>LOW STOCK</p><strong id="metric-low">—</strong><span>At or below reorder point</span></article>
+      </section>
+      <section class="workspace">
+        <div class="inventory-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR CATALOG</p><h2>Inventory <span id="catalog-count"></span></h2></div>
+            <div class="actions">
+              <label class="button secondary upload-button">Import CSV<input id="upload-file" type="file" accept=".csv,text/csv"></label>
+              <button id="export-button" class="secondary">Export CSV</button>
+              <button id="add-product" class="primary compact">＋ Add product</button>
+            </div>
+          </div>
+          <div class="table-tools"><input id="search" type="search" placeholder="Search name, SKU or category…" aria-label="Search inventory"><select id="category-filter" aria-label="Filter by category"><option value="">All categories</option></select></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>PRICE</th><th>IN STOCK</th><th>STATUS</th><th></th></tr></thead><tbody id="inventory-body"></tbody></table>
+          </div>
+          <p id="empty-state" class="empty" hidden>No matching products found.</p>
+        </div>
+        <aside class="right-column">
+          <section class="prompt-panel">
+            <p class="eyebrow">ASSISTED OPERATIONS</p><h2>Ask your inventory.</h2>
+            <p class="muted">Make a change using plain language.</p>
+            <form id="prompt-form"><textarea id="prompt-input" rows="3" placeholder="e.g. Add 10 stock to SKU NK-PEG-01"></textarea><button class="primary" type="submit">Run command <span>↗</span></button></form>
+            <div id="prompt-result" class="result" aria-live="polite"></div>
+            <div class="prompt-examples"><span>TRY</span><button type="button" data-prompt="Show low stock products">Show low stock products</button><button type="button" data-prompt="Summarize inventory by category">Summarize by category</button></div>
+          </section>
+          <section class="alerts-panel"><div class="panel-heading"><div><p class="eyebrow">NEEDS ATTENTION</p><h2>Low stock alerts</h2></div><span id="alert-count" class="alert-count"></span></div><div id="low-stock-list"></div></section>
+        </aside>
+      </section>
+      <div id="toast" class="toast" role="status"></div>
+    </section>
+  </main>
+  <dialog id="product-dialog">
+    <form id="product-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">CATALOG</p><h2 id="dialog-title">Add product</h2></div><button type="button" id="close-dialog" class="link-button">✕</button></div>
+      <input id="product-id" type="hidden">
+      <label>SKU<input id="product-sku" required></label><label>Product name<input id="product-name" required></label>
+      <label>Category<input id="product-category" required></label>
+      <div class="form-pair"><label>Price ($)<input id="product-price" type="number" min="0" step="0.01" required></label><label>Stock<input id="product-stock" type="number" min="0" step="1" required></label></div>
+      <label>Reorder level<input id="product-reorder" type="number" min="0" step="1" required></label>
+      <p id="product-error" class="error"></p><button class="primary" type="submit">Save product</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

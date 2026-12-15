@@ -1,0 +1,5 @@
+node_modules/
+.env
+npm-debug.log*
+backend/db.json.tmp
+backend/db.json
